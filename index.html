@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Siswa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .kotak {
+      max-width: 480px;
+      margin: auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #hasil {
+      margin-top: 15px;
+      padding: 12px;
+      background: #e2e8f0;
+      border-radius: 8px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="kotak">
+    <h3>Portal Siswa</h3>
+    <button onclick="ambilData()">Cek Data</button>
+    <div id="hasil">Menunggu klik tombol...</div>
+  </div>
+
+  <script>
+    // GANTI LINK DI BAWAH INI DENGAN LINK /exec DARI APPS SCRIPT ANDA
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbz9eQgsn8_OOOwELgCiesFQogy1J64omH94RCudSHliMZc4UiIvVKeMoydb5m8BWiUJcw/exec";
+
+    async function ambilData() {
+      const hasil = document.getElementById("hasil");
+      hasil.textContent = "Sedang memuat data...";
+
+      try {
+        const respon = await fetch(GAS_URL);
+        const data = await respon.json();
+        hasil.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        hasil.textContent = "Gagal memuat data: " + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
